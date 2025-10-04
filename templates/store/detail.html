@@ -1,0 +1,13 @@
+{% extends 'store/base.html' %}
+{% block content %}
+<div class="product-detail">
+  <img src="{{ product.image }}" alt="{{ product.title }}">
+  <div>
+    <h2>{{ product.title }}</h2>
+    <p>{{ product.description }}</p>
+    <p>Price: {{ product.price_decimal }}</p>
+    <input type="number" id="qty" value="1" min="1">
+    <button id="add-to-cart" data-id="{{ product.pk_str }}" data-title="{{ product.title }}">Add to cart</button>
+  </div>
+</div>
+{% endblock %}

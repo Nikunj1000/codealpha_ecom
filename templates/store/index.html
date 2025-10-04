@@ -1,0 +1,15 @@
+{% extends 'store/base.html' %}
+{% block content %}
+<h1>Products</h1>
+<div class="grid">
+  {% for p in products %}
+    <div class="card">
+  <img src="{{ p.image }}" alt="{{ p.title }}">
+  <h3>{{ p.title }}</h3>
+  <p>{{ p.price_decimal }}</p>
+  <a href="/product/{{ p.pk_str }}/">Details</a>
+  <button class="add-btn" data-id="{{ p.pk_str }}" data-title="{{ p.title }}">Add</button>
+    </div>
+  {% endfor %}
+</div>
+{% endblock %}
